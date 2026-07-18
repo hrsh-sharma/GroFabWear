@@ -1,0 +1,266 @@
+<!-- Home Section Start -->
+
+<!-- Hero Section Start -->
+<section class="hero-pro-section">
+    <!-- Full-width Slider -->
+    <div class="hero-slider-wrap" #heroSlider>
+        <div class="slider-container">
+            <div class="slider-track" #sliderTrack>
+                <div class="slide" *ngFor="let slide of heroSlides; let i = index" [class.active]="currentSlide === i">
+                    <a [href]="slide.link" class="slide-link">
+                        <img [src]="slide.image" [alt]="slide.alt" class="slide-img" loading="eager">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Navigation Arrows -->
+            <button class="slider-arrow slider-arrow--prev" (click)="previousSlide()" aria-label="Previous slide">
+                <i class="ri-arrow-left-s-line"></i>
+            </button>
+            <button class="slider-arrow slider-arrow--next" (click)="nextSlide()" aria-label="Next slide">
+                <i class="ri-arrow-right-s-line"></i>
+            </button>
+
+            <!-- Dots -->
+            <div class="slider-dots">
+                <button *ngFor="let slide of heroSlides; let i = index" [class.active]="currentSlide === i"
+                    (click)="goToSlide(i)" [attr.aria-label]="'Go to slide ' + (i + 1)">
+                </button>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Brand Story Section Start -->
+<section class="brand-story-section">
+    <div class="brand-story-container">
+        <!-- Image Side -->
+        <!-- <div class="brand-story__image-col">
+            <div class="brand-story__img-frame">
+                <img src="assets/images/brand-story.png" alt="Grofab — Everyday Fashion for Men and Women" class="brand-story__img" loading="lazy">
+                <div class="brand-story__img-badge">
+                    <span class="brand-story__img-badge-label">Est. India</span>
+                </div>
+            </div>
+        </div> -->
+
+        <!-- Text Side -->
+        <div class="brand-story__text-col">
+            <h1 class="brand-story__heading">Stylish & Comfortable Clothing for Men and Women Online</h1>
+            <div class="brand-story__divider"></div>
+            <p class="brand-story__body">At GROFAB, fashion is not just about what you wear, it’s about how you feel
+                every day. As an online clothing store for men and women, we focus on creating outfits that bring
+                together comfort, quality, and modern style without overcomplicating your wardrobe.</p>
+            <p class="brand-story__body">Inspired by Indian craftsmanship and designed for today’s lifestyle, our
+                collections include everything from everyday casual wear and relaxed fits to trend-driven streetwear and
+                statement pieces. Whether you're looking for comfortable t-shirts, versatile shirts, or effortlessly
+                stylish outfits, GROFAB makes it easy to find clothing that fits your vibe.</p>
+            <p class="brand-story__body">We understand that your style changes with your day, that’s why our designs
+                are made to be wearable, breathable, and easy to pair. From work to weekends, our clothing is built to
+                move with you while keeping you looking sharp.</p>
+            <p class="brand-story__body">What sets GROFAB apart is our focus on delivering affordable fashion online
+                without cutting corners on fabric or fit. Every piece is made to last, so you can enjoy style and
+                durability in one.</p>
+            <p class="brand-story__body brand-story__body--highlight">If you're searching for trendy clothing for men
+                and women that blends everyday comfort with a modern edge, GROFAB is your go-to destination..</p>
+            <a href="/collections" class="brand-story__cta">
+                <span> Explore Collection</span>
+                <i class="ri-arrow-right-line"></i>
+            </a>
+        </div>
+    </div>
+</section>
+<!-- Brand Story Section End -->
+
+<!-- Featured Products Section Start (Top) -->
+<section class="product-section featured-products-section" *ngIf="featuredProductIds?.length">
+    <div class="container-fluid-lg">
+        <div class="product-section-content">
+            <div class="product-list-wrapper">
+                <app-theme-product [productIds]="featuredProductIds" [style]="'horizontal'" [slider]="true"
+                    [sliderOption]="productSlider4Item" [productStyle]="'product-solid'" [boxClass]="'product-box-bg'">
+                </app-theme-product>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Featured Products Section End (Top) -->
+
+<!-- Lookbook Section Start -->
+<section class="lookbook-section">
+    <div class="lookbook-inner">
+        <div class="lookbook-header">
+            <span class="lookbook-label">Collections</span>
+            <h2 class="lookbook-title">Shop The Edit</h2>
+        </div>
+        <div class="lookbook-row">
+            <a href="/collections" class="lookbook-card lookbook-card--up">
+                <div class="lookbook-card__img">
+                    <img src="assets/images/1.png" alt="Bestsellers" loading="lazy">
+                </div>
+                <div class="lookbook-card__info">
+                    <h3>Bestsellers</h3>
+                    <span>Explore <i class="ri-arrow-right-up-line"></i></span>
+                </div>
+            </a>
+            <a href="/collections" class="lookbook-card lookbook-card--down">
+                <div class="lookbook-card__img">
+                    <img src="assets/images/2.png" alt="Crochet" loading="lazy">
+                </div>
+                <div class="lookbook-card__info">
+                    <h3>Crochet</h3>
+                    <span>Explore <i class="ri-arrow-right-up-line"></i></span>
+                </div>
+            </a>
+            <a href="/collections" class="lookbook-card lookbook-card--up">
+                <div class="lookbook-card__img">
+                    <img src="assets/images/3.png" alt="Co-ord Crush" loading="lazy">
+                </div>
+                <div class="lookbook-card__info">
+                    <h3>Co-ord Crush</h3>
+                    <span>Explore <i class="ri-arrow-right-up-line"></i></span>
+                </div>
+            </a>
+            <a href="/collections" class="lookbook-card lookbook-card--down">
+                <div class="lookbook-card__img">
+                    <img src="assets/images/4.png" alt="Lounge Wear" loading="lazy">
+                </div>
+                <div class="lookbook-card__info">
+                    <h3>Lounge Wear</h3>
+                    <span>Explore <i class="ri-arrow-right-up-line"></i></span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+<!-- Lookbook Section End -->
+
+<!-- Featured Products Section Start -->
+<section class="product-section featured-products-section" *ngIf="featuredProductIds2?.length">
+    <div class="container-fluid-lg">
+        <div class="product-section-content">
+            <div class="product-list-wrapper">
+                <app-theme-product [productIds]="featuredProductIds2" [style]="'horizontal'" [slider]="true"
+                    [sliderOption]="productSlider4Item" [productStyle]="'product-solid'" [boxClass]="'product-box-bg'">
+                </app-theme-product>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Featured Products Section End -->
+
+<!-- Banner Section Start -->
+<!-- Summer Collection Banner Start -->
+<section class="summer-banner">
+    <div class="container-fluid-lg">
+        <a href="/collections" class="summer-banner__link">
+            <div class="summer-banner__frame">
+                <img src="assets/images/summer.png" alt="Summer '24 — Unveil the Vibrance" class="summer-banner__img"
+                    loading="lazy">
+                <div class="summer-banner__accent summer-banner__accent--tl"></div>
+                <div class="summer-banner__accent summer-banner__accent--br"></div>
+            </div>
+        </a>
+    </div>
+</section>
+<!-- Summer Collection Banner End -->
+<!-- Banner Section End -->
+
+<!-- <section class="home-section-2 home-section-bg pt-md-0 pt-3 overflow-hidden" *ngIf="data?.content?.home_banner">
+  <app-theme-home-banner [theme]="'denver'" [data]="data?.content?.home_banner"></app-theme-home-banner>
+</section> -->
+<!-- Home Section End -->
+
+
+<!-- GROFAB Banner End -->
+<!-- Category Section Start -->
+<section *ngIf="data?.content?.categories_icon_list?.status">
+    <div class="container-fluid-lg">
+        <app-theme-categories [style]="'horizontal'" [theme]="'paris'" [sliderOption]="categorySlider"
+            [categoryIds]="data?.content?.categories_icon_list?.category_ids || []"
+            [image]="data?.content?.categories_icon_list?.image_url">
+        </app-theme-categories>
+    </div>
+</section>
+<!-- Category Section End -->
+
+<!-- Latest Items Section Start -->
+<section class="product-section product-section-3" style="padding: 40px 0;">
+    <div class="container-fluid-lg">
+        <div class="product-section-content">
+            <app-title [title]="data?.content?.products_list_1?.title || 'Latest Items'" [style]="'simple'"
+                [headingLevel]="'h1'" class="h1-text">
+            </app-title>
+
+            <div class="product-list-wrapper">
+                <app-theme-product [productIds]="latestItemIds" [style]="'horizontal'" [slider]="true"
+                    [sliderOption]="productSlider6ItemMargin" [productStyle]="'product-solid'"
+                    [boxClass]="'product-box-bg'">
+                </app-theme-product>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Latest Items Section End -->
+
+<!-- Video Showcase Section Start -->
+<section class="video-showcase">
+    <div class="container-fluid-lg">
+        <div class="video-showcase__header">
+            <span class="video-showcase__label">Trending</span>
+            <h2 class="video-showcase__title">Watch & Shop</h2>
+        </div>
+        <div class="video-showcase__grid">
+            <div class="video-card" *ngFor="let video of videoSlides; let i = index">
+                <div class="video-card__player" (click)="toggleVideoPlay(i)">
+                    <video [src]="video.src" muted autoplay loop playsinline preload="auto"></video>
+                    <!-- Title bar -->
+                    <div class="video-card__bar">
+                        <span class="video-card__name">{{ video.title }}</span>
+                        <span class="video-card__badge">{{ i === 0 ? 'New' : 'Trending' }}</span>
+                    </div>
+                </div>
+                <div class="video-card__footer">
+                    <a href="/collections" class="video-card__shop">
+                        Shop This Look <i class="ri-arrow-right-up-line"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Video Showcase Section End -->
+
+
+
+
+<!-- Top Selling Section Start -->
+<section class="product-section product-section-3" style="padding: 40px 0;">
+    <div class="container-fluid-lg">
+        <div>
+            <app-title [title]="data?.content?.products_list_2?.title || 'Top Selling'" [style]="'simple'" class="mb-5">
+            </app-title>
+            <app-theme-product [productIds]="topSellingIds" [style]="'horizontal'" [slider]="true"
+                [sliderOption]="productSlider6ItemMargin" [productStyle]="'product-solid'"
+                [boxClass]="'product-box-bg'">
+            </app-theme-product>
+        </div>
+    </div>
+</section>
+<!-- Top Selling Section End -->
+
+<!-- Trending Section Start -->
+<section class="product-section product-section-3" style="padding: 40px 0 80px;">
+    <div class="container-fluid-lg">
+        <div>
+            <app-title [title]="'Trending Now'" [style]="'simple'" class="mb-5">
+            </app-title>
+            <app-theme-product [productIds]="trendingIds" [style]="'horizontal'" [slider]="true"
+                [sliderOption]="productSlider6ItemMargin" [productStyle]="'product-solid'"
+                [boxClass]="'product-box-bg'">
+            </app-theme-product>
+        </div>
+    </div>
+</section>
+<!-- Trending Section End -->

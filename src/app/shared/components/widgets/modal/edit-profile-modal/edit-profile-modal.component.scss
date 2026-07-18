@@ -1,0 +1,201 @@
+$gold: #C9A054;
+$dark: #1A2518;
+
+// Override ngb-modal defaults
+:host ::ng-deep {
+  .modal-content {
+    border: none !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15) !important;
+  }
+  .modal-header, .modal-footer, .modal-body {
+    border: none !important;
+    padding: 0 !important;
+  }
+}
+
+.ep-modal {
+  font-family: 'Poppins', sans-serif;
+}
+
+// Header
+.ep-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 28px 32px 0;
+  gap: 16px;
+}
+
+.ep-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: $dark;
+  margin-bottom: 2px;
+}
+
+.ep-subtitle {
+  font-size: 13px;
+  color: #999;
+  margin: 0;
+}
+
+.ep-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #f5f3ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+
+  i { font-size: 20px; color: #777; }
+
+  &:hover { background: #eee; i { color: $dark; } }
+}
+
+// Body
+.ep-body {
+  padding: 28px 32px;
+}
+
+.ep-field {
+  margin-bottom: 20px;
+
+  &:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    padding: 13px 16px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: $dark;
+    background: #faf9f6;
+    border: 1.5px solid #e8e5de;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s;
+
+    &::placeholder { color: #bbb; }
+
+    &:focus {
+      background: #fff;
+      border-color: $gold;
+      box-shadow: 0 0 0 3px rgba($gold, 0.08);
+    }
+
+    &.error { border-color: #e53e3e; background: #fffafa; }
+  }
+
+  .ep-error {
+    display: block;
+    font-size: 12px;
+    color: #e53e3e;
+    margin-top: 5px;
+  }
+}
+
+// Phone row
+.ep-phone-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.ep-country-select {
+  flex-shrink: 0;
+  width: 110px;
+
+  ::ng-deep {
+    .select2-container {
+      width: 100% !important;
+
+      .select2-selection {
+        height: 46px !important;
+        border: 1.5px solid #e8e5de !important;
+        border-radius: 6px !important;
+        background: #faf9f6 !important;
+        display: flex !important;
+        align-items: center !important;
+
+        &:focus-within {
+          border-color: $gold !important;
+          background: #fff !important;
+        }
+      }
+
+      .select2-selection__rendered {
+        padding: 0 10px !important;
+        line-height: 46px !important;
+      }
+    }
+  }
+}
+
+.ep-country-opt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  .iti-flag { width: 18px; height: 13px; }
+}
+
+.ep-phone-row input[type="tel"] {
+  flex: 1;
+}
+
+// Footer
+.ep-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 20px 32px 28px;
+  border-top: 1px solid #f0ede8;
+}
+
+.ep-btn-cancel {
+  padding: 11px 24px;
+  border: 1.5px solid #ddd8d0;
+  border-radius: 6px;
+  background: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #777;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  &:hover { border-color: $dark; color: $dark; }
+}
+
+::ng-deep .ep-btn-save,
+::ng-deep .ep-btn-save button {
+  padding: 11px 24px !important;
+  border: none !important;
+  border-radius: 6px !important;
+  background: $dark !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  transition: background 0.15s !important;
+
+  &:hover { background: $gold !important; color: $dark !important; }
+}

@@ -1,0 +1,71 @@
+<app-breadcrumb [breadcrumb]="breadcrumb"></app-breadcrumb>
+
+<section class="auth-page">
+    <div class="auth-split">
+
+        <!-- Left: Brand Panel -->
+        <div class="auth-brand-panel">
+            <div class="auth-brand-inner">
+                <img src="assets/images/Grofab-icon.png" alt="GROFAB" class="auth-logo">
+                <h2 class="auth-brand-heading">Verify Your<br><span>Identity</span></h2>
+                <p class="auth-brand-sub">We've sent a verification code to your registered email or phone number.</p>
+                <div class="auth-brand-features">
+                    <div class="auth-feature"><i class="ri-shield-check-line"></i> Secure verification</div>
+                    <div class="auth-feature"><i class="ri-time-line"></i> Code valid for 10 min</div>
+                    <div class="auth-feature"><i class="ri-refresh-line"></i> Resend if not received</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Form Panel -->
+        <div class="auth-form-panel">
+            <div class="auth-form-inner">
+                <app-alert></app-alert>
+
+                <div class="auth-form-header">
+                    <div class="auth-icon-circle">
+                        <i class="ri-shield-keyhole-line"></i>
+                    </div>
+                    <h1>Enter Verification Code</h1>
+                    <p>
+                        <span *ngIf="otpType === 'email'">We sent a code to <strong>{{ email }}</strong></span>
+                        <span *ngIf="otpType === 'number'">We sent a code to <strong>{{ number.phone }}</strong></span>
+                        <span *ngIf="otpType === 'registration'">We sent a code to <strong>{{ email }}</strong></span>
+                    </p>
+                </div>
+
+                <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+
+                    <div class="auth-field">
+                        <label for="otp">Verification Code</label>
+                        <input type="text" id="otp" formControlName="otp"
+                            [maxLength]="otpLength"
+                            placeholder="Enter {{otpLength}}-digit code"
+                            oninput="this.value = this.value?.replace(/[^0-9]/g, '');"
+                            [class.error]="form.controls['otp'].touched && form.controls['otp'].invalid">
+                        <span class="auth-error" *ngIf="form.controls['otp'].touched && form.controls['otp'].errors?.['required']">Verification code is required</span>
+                        <span class="auth-error" *ngIf="form.controls['otp'].touched && form.controls['otp'].errors?.['minlength']">Please enter a valid {{otpLength}}-digit code</span>
+                    </div>
+
+                    <div class="auth-submit">
+                        <app-button [id]="'otp_validate_btn'" [class]="'auth-btn-primary'">
+                            {{ 'Validate' | translate }} <i class="ri-arrow-right-line"></i>
+                        </app-button>
+                    </div>
+                </form>
+
+                <div class="auth-resend">
+                    <p>Didn't receive the code?</p>
+                    <button type="button" class="resend-btn" (click)="resendOtp()">
+                        <i class="ri-refresh-line"></i> Resend Code
+                    </button>
+                </div>
+
+                <div class="auth-switch">
+                    <a [routerLink]="['/auth/login']"><i class="ri-arrow-left-line"></i> Back to Sign In</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

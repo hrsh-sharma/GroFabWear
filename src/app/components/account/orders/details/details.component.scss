@@ -1,0 +1,361 @@
+$gold: #C9A054;
+$dark: #1A2518;
+
+.od { max-width: 900px; }
+
+// Header
+.od__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.od__title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: $dark;
+  margin-bottom: 2px;
+}
+
+.od__sub {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #999;
+  margin: 0;
+}
+
+.od__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.od__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  i { font-size: 14px; }
+
+  &--pay {
+    background: $dark;
+    color: #fff;
+    border: none;
+    &:hover { background: $gold; color: $dark; }
+  }
+
+  &--outline {
+    background: #fff;
+    color: $dark;
+    border: 1.5px solid #ddd8d0;
+    &:hover { border-color: $dark; }
+  }
+}
+
+// Card base
+.od__card {
+  background: #fff;
+  border: 1px solid #eeebe5;
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 16px;
+
+  @media (max-width: 575px) { padding: 18px 16px; }
+}
+
+.od__card-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: $dark;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0ede8;
+}
+
+// ---- Tracking ----
+.od__steps {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  position: relative;
+  padding: 0 8px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 11px;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    background: #eee;
+  }
+}
+
+.od__step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+
+  .od__step-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #eee;
+    margin: 0 auto 8px;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px #eee;
+    transition: all 0.2s;
+  }
+
+  .od__step-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: #bbb;
+    display: block;
+  }
+
+  &.done .od__step-dot {
+    background: $dark;
+    box-shadow: 0 0 0 2px $dark;
+  }
+
+  &.active .od__step-dot {
+    background: $gold;
+    box-shadow: 0 0 0 2px $gold;
+  }
+
+  &.active .od__step-label,
+  &.done .od__step-label {
+    color: $dark;
+    font-weight: 600;
+  }
+
+  &.cancelled .od__step-dot {
+    background: #dc2626;
+    box-shadow: 0 0 0 2px #dc2626;
+  }
+
+  &.cancelled .od__step-label { color: #dc2626; }
+}
+
+// ---- Products ----
+.od__product {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #f5f3ee;
+
+  &:last-child { border-bottom: none; padding-bottom: 0; }
+  &:first-child { padding-top: 0; }
+
+  @media (max-width: 575px) {
+    flex-wrap: wrap;
+  }
+}
+
+.od__product-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #f5f3ee;
+  flex-shrink: 0;
+}
+
+.od__product-info { flex: 1; min-width: 0; }
+
+.od__product-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: $dark;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.od__product-meta {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #999;
+  display: flex;
+  gap: 12px;
+}
+
+.od__product-subtotal {
+  font-weight: 600;
+  color: $dark;
+}
+
+.od__product-refund {
+  flex-shrink: 0;
+}
+
+.od__refund-btn {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: $gold;
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}
+
+.od__badge {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+
+  &--muted { background: #f5f3ee; color: #aaa; }
+  &--status { background: rgba($gold, 0.1); color: darken($gold, 10%); }
+}
+
+// ---- Details + Summary grid ----
+.od__grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 16px;
+  align-items: start;
+
+  @media (max-width: 991px) { grid-template-columns: 1fr; }
+}
+
+// Details list
+.od__details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.od__detail {
+  .od__detail-label {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .od__detail-value {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+  }
+}
+
+.od__status {
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+
+  &--completed, &--success { color: #16a34a; }
+  &--pending { color: darken($gold, 10%); }
+  &--cancelled, &--failed { color: #dc2626; }
+}
+
+// Summary
+.od__summary-card {
+  background: #faf9f6 !important;
+}
+
+.od__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.od__sum-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #777;
+
+  &--discount { color: #16a34a; }
+
+  &--total {
+    padding-top: 14px;
+    margin-top: 4px;
+    border-top: 1.5px solid #e8e5de;
+    font-size: 15px;
+    font-weight: 700;
+    color: $dark;
+  }
+}
+
+// Sub orders
+.od__sub-order {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #f5f3ee;
+  gap: 12px;
+
+  &:last-child { border-bottom: none; }
+}
+
+.od__sub-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.od__sub-number {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: $dark;
+}
+
+.od__sub-date {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.od__sub-amount {
+  font-size: 13px;
+  font-weight: 600;
+  color: $dark;
+}
+
+.od__sub-link {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: $dark;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+
+  i { font-size: 16px; }
+  &:hover { color: $gold; }
+}

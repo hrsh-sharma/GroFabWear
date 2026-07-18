@@ -1,0 +1,529 @@
+$gold: #C9A054;
+$gold-light: #d4b06a;
+$gold-dark: #b08a3e;
+$dark: #1A2518;
+$dark-light: #243322;
+
+// =============================================
+// Newsletter Bar — Gold accent strip
+// =============================================
+.footer-newsletter-bar {
+  background: $dark;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.newsletter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    gap: 18px;
+    text-align: center;
+  }
+}
+
+.newsletter-text {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  i {
+    font-size: 28px;
+    color: $gold;
+    flex-shrink: 0;
+  }
+
+  h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+  }
+
+  p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 2px 0 0;
+    line-height: 1.4;
+  }
+}
+
+.newsletter-form-inline {
+  display: flex;
+  gap: 0;
+  flex-shrink: 0;
+
+  @media (max-width: 767px) {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  input {
+    width: 260px;
+    padding: 10px 16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-right: none;
+    border-radius: 6px 0 0 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+
+    @media (max-width: 767px) {
+      width: 100%;
+      flex: 1;
+    }
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 12px;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $gold;
+      background: rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  button {
+    padding: 10px 24px;
+    background: $gold;
+    color: $dark;
+    border: 1.5px solid $gold;
+    border-radius: 0 6px 6px 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+
+    &:hover:not(:disabled) {
+      background: $gold-light;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.newsletter-error {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  color: #e57373;
+  margin-top: 6px;
+  text-align: right;
+
+  @media (max-width: 767px) {
+    text-align: center;
+  }
+}
+
+// =============================================
+// Main Footer — 4-column grid
+// =============================================
+.footer-main {
+  background: $dark;
+  padding: 42px 0 36px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 40px;
+
+  @media (max-width: 991px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  @media (max-width: 575px) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+// Brand Column
+.footer-col--brand {
+  .footer-logo {
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+
+  .footer-logo-img {
+    height: 40px;
+    width: auto;
+    filter: brightness(0) invert(1);
+  }
+
+  .footer-tagline {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 1.7;
+    margin: 0 0 18px;
+    max-width: 280px;
+  }
+}
+
+// Social Icons inline
+.footer-socials {
+  display: flex;
+  gap: 10px;
+
+  a {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    transition: all 0.25s ease;
+
+    i { font-size: 15px; }
+
+    &:hover {
+      background: $gold;
+      border-color: $gold;
+      color: $dark;
+    }
+  }
+}
+
+// Column Heading
+.footer-heading {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: $gold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+  position: relative;
+  padding-bottom: 10px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 24px;
+    height: 2px;
+    background: $gold;
+    border-radius: 1px;
+  }
+}
+
+// Links
+.footer-links {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+
+  li {
+    display: block !important;
+    margin-bottom: 10px !important;
+    &:last-child { margin-bottom: 0 !important; }
+
+    a {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: block;
+
+      &:hover {
+        color: #fff;
+        padding-left: 3px;
+      }
+    }
+  }
+}
+
+// Contact List with icons
+.footer-contact-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+    &:last-child { margin-bottom: 0; }
+
+    i {
+      font-size: 16px;
+      color: $gold;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    a, span {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      line-height: 1.6;
+      transition: color 0.2s;
+    }
+
+    a:hover {
+      color: $gold;
+    }
+  }
+}
+
+// =============================================
+// Bottom Bar
+// =============================================
+.footer-bottom {
+  background: $dark;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 16px 0;
+}
+
+.footer-bottom-content {
+  text-align: center;
+}
+
+.footer-company-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.footer-copyright {
+  ::ng-deep h6,
+  ::ng-deep p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.3);
+    margin: 0;
+    font-weight: 400;
+  }
+}
+
+// =============================================
+// Sticky Actions
+// =============================================
+
+.social-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  .social-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+  }
+
+  &.expanded {
+    .social-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+    .social-toggle-btn {
+      background: $dark;
+      transform: rotate(90deg);
+    }
+  }
+
+  .social-toggle-btn {
+    width: 46px;
+    height: 46px;
+    background: $gold;
+    color: $dark;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba($gold, 0.3);
+    transition: all 0.3s ease;
+    z-index: 2;
+
+    @media (max-width: 575px) { width: 40px; height: 40px; }
+
+    i { font-size: 22px; @media (max-width: 575px) { font-size: 18px; } }
+
+    &:hover { background: $gold-dark; transform: scale(1.05); }
+  }
+
+  .social-item {
+    width: 38px;
+    height: 38px;
+    background: #fff;
+    color: $dark;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    transition: all 0.2s;
+
+    @media (max-width: 575px) { width: 32px; height: 32px; }
+
+    i { font-size: 16px; @media (max-width: 575px) { font-size: 14px; } }
+
+    &:hover {
+      background: $gold;
+      color: $dark;
+      transform: translateX(-3px);
+    }
+  }
+}
+
+.back-to-top-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 1000;
+  width: 46px;
+  height: 46px;
+  background: $dark;
+  color: $gold;
+  border: 2px solid $gold;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.8);
+
+  @media (max-width: 575px) { width: 40px; height: 40px; bottom: 14px; right: 14px; }
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+  }
+
+  i { font-size: 22px; @media (max-width: 575px) { font-size: 18px; } }
+
+  &:hover {
+    background: $gold;
+    color: $dark;
+    transform: translateY(-4px);
+  }
+}
+
+// =============================================
+// SEO Content
+// =============================================
+.footer-seo {
+  padding: 28px 0;
+  background: $dark;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.seo-content {
+  h2, .seo-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 14px;
+    letter-spacing: 0.5px;
+  }
+
+  h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    margin: 24px 0 10px;
+    letter-spacing: 0.3px;
+  }
+
+  h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin: 18px 0 8px;
+  }
+
+  p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.8;
+    margin: 0 0 12px;
+  }
+
+  a {
+    color: $gold;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+  }
+
+  ul {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.7;
+    margin: 12px 0 20px;
+    padding-left: 20px;
+    display: block !important;
+    list-style-type: disc !important;
+
+    li {
+      display: list-item !important;
+      margin-bottom: 6px;
+      list-style-type: disc !important;
+
+      &::marker {
+        color: $gold;
+      }
+    }
+  }
+}
+

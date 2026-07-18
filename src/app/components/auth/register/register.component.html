@@ -1,0 +1,132 @@
+<app-breadcrumb [breadcrumb]="breadcrumb"></app-breadcrumb>
+
+<section class="auth-page">
+    <div class="auth-split">
+
+        <!-- Left: Brand Panel -->
+        <div class="auth-brand-panel">
+            <div class="auth-brand-inner">
+                <img src="assets/images/Grofab-icon.png" alt="GROFAB" class="auth-logo">
+                <h2 class="auth-brand-heading">Join the<br><span>GROFAB Family</span></h2>
+                <p class="auth-brand-sub">Discover premium ethnic fashion handpicked for every occasion. Create your account and unlock exclusive offers.</p>
+                <div class="auth-brand-features">
+                    <div class="auth-feature"><i class="ri-gift-line"></i> Exclusive member discounts</div>
+                    <div class="auth-feature"><i class="ri-heart-line"></i> Save your wishlist</div>
+                    <div class="auth-feature"><i class="ri-history-line"></i> Track your orders easily</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Form Panel -->
+        <div class="auth-form-panel">
+            <div class="auth-form-inner">
+                <app-alert></app-alert>
+
+                <div class="auth-form-header">
+                    <h1>Create Account</h1>
+                    <p>Fill in your details to get started</p>
+                </div>
+
+                <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+
+                    <div class="auth-field">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" formControlName="name"
+                            placeholder="Your full name"
+                            (keydown)="allowOnlyLetters($event)"
+                            (input)="sanitizeNameInput($event)"
+                            (paste)="sanitizeNamePaste($event)"
+                            [class.error]="form.controls['name'].touched && form.controls['name'].invalid">
+                        <span class="auth-error" *ngIf="form.controls['name'].touched && form.controls['name'].errors?.['required']">Name is required</span>
+                        <span class="auth-error" *ngIf="form.controls['name'].touched && form.controls['name'].errors?.['pattern']">Only letters and spaces allowed</span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" formControlName="email"
+                            placeholder="you@example.com"
+                            (input)="filterEmailCharacters($event)"
+                            pattern="[a-zA-Z0-9._\-+@]+"
+                            [class.error]="form.controls['email'].touched && form.controls['email'].invalid">
+                        <span class="auth-error" *ngIf="form.controls['email'].touched && form.controls['email'].errors?.['required']">Email is required</span>
+                        <span class="auth-error" *ngIf="form.controls['email'].touched && form.controls['email'].errors?.['email']">Invalid email address</span>
+                    </div>
+
+                    <div class="auth-field phone-field">
+                        <label for="phone">Phone Number</label>
+                        <div class="phone-input-row">
+                            <select2 class="country-select"
+                                [data]="codes"
+                                [templates]="template"
+                                formControlName="country_code">
+                                <ng-template #template let-data="data">
+                                    <div class="country-opt">
+                                        <div class="iti-flag {{data?.class}}"></div>
+                                        <span>{{data.code}}</span>
+                                    </div>
+                                </ng-template>
+                            </select2>
+                            <input type="tel" id="phone" formControlName="phone"
+                                placeholder="10-digit number"
+                                maxlength="10"
+                                (keydown)="allowOnlyDigits($event)"
+                                (input)="sanitizePhoneInput($event)"
+                                (paste)="sanitizePhonePaste($event)"
+                                [class.error]="form.controls['phone'].touched && form.controls['phone'].invalid">
+                        </div>
+                        <span class="auth-error" *ngIf="form.controls['phone'].touched && form.controls['phone'].errors?.['required']">Phone number is required</span>
+                        <span class="auth-error" *ngIf="form.controls['phone'].touched && form.controls['phone'].errors?.['invalid']">Phone number must be 10 digits</span>
+                    </div>
+
+                    <div class="auth-field-row">
+                        <div class="auth-field">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" formControlName="password"
+                                placeholder="Create password"
+                                [class.error]="form.controls['password'].touched && form.controls['password'].invalid">
+                            <span class="auth-error" *ngIf="form.controls['password'].touched && form.controls['password'].errors?.['required']">Password is required</span>
+                        </div>
+
+                        <div class="auth-field">
+                            <label for="password_confirmation">Confirm Password</label>
+                            <input type="password" id="password_confirmation" formControlName="password_confirmation"
+                                placeholder="Confirm password"
+                                [class.error]="form.controls['password_confirmation'].touched && (form.controls['password_confirmation'].errors?.['required'] || passwordMatchError)">
+                            <span class="auth-error" *ngIf="form.controls['password_confirmation'].touched && form.controls['password_confirmation'].errors?.['required']">Please confirm password</span>
+                            <span class="auth-error" *ngIf="passwordMatchError">Passwords do not match</span>
+                        </div>
+                    </div>
+
+                    <div class="auth-field" *ngIf="reCaptcha">
+                        <re-captcha formControlName="recaptcha"></re-captcha>
+                        <span class="auth-error" *ngIf="form.controls['recaptcha']?.touched && form.controls['recaptcha']?.errors?.['required']">ReCaptcha is required</span>
+                    </div>
+
+                    <div class="auth-terms">
+                        <label class="auth-checkbox">
+                            <input type="checkbox" id="flexCheckDefault" [formControl]="tnc">
+                            <span class="auth-cb-box" [class.cb-error]="tnc.touched && tnc.invalid"></span>
+                            <span [class.text-danger]="tnc.touched && tnc.invalid">
+                                I agree to the
+                                <a [routerLink]="['/term-condition']">Terms</a>
+                                &amp;
+                                <a [routerLink]="['/privacy-policy']">Privacy Policy</a>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="auth-submit">
+                        <app-button [id]="'sign_up_btn'" [disabled]="tnc.invalid || form.invalid" [class]="'auth-btn-primary'">
+                            {{ 'Sign Up' | translate }} <i class="ri-arrow-right-line"></i>
+                        </app-button>
+                    </div>
+                </form>
+
+                <div class="auth-switch">
+                    Already have an account? <a [routerLink]="['/auth/login']">Sign in</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

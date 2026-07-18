@@ -1,0 +1,108 @@
+$gold: #C9A054;
+$dark: #1A2518;
+
+.coll-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  gap: 12px;
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+}
+
+// Filter button
+.toolbar-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: none;
+  color: $dark;
+  border: 1.5px solid $dark;
+  border-radius: 50px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+
+  i {
+    font-size: 15px;
+  }
+
+  &:hover {
+    background: $dark;
+    color: #fff;
+  }
+}
+
+// Grid toggle icons
+.grid-opt {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #bbb;
+  transition: all 0.15s ease;
+  padding: 0;
+
+  i {
+    font-size: 18px;
+  }
+
+  &:hover {
+    color: $dark;
+    background: #f5f4f0;
+  }
+
+  &.active {
+    color: $gold;
+    background: rgba($gold, 0.08);
+  }
+}
+
+// Dark mode
+html.dark {
+  .toolbar-filter-btn {
+    border-color: #555;
+    color: #ddd;
+
+    &:hover {
+      background: $gold;
+      border-color: $gold;
+      color: $dark;
+    }
+  }
+
+  .grid-opt {
+    color: #666;
+
+    &:hover {
+      color: #ddd;
+      background: #222;
+    }
+
+    &.active {
+      color: $gold;
+      background: rgba($gold, 0.1);
+    }
+  }
+}

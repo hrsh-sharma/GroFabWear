@@ -1,0 +1,568 @@
+$gold: #C9A054;
+$dark: #1A2518;
+
+// =============================================
+// PDP — Immersive full-width split layout
+// Sticky image | scrollable details
+// =============================================
+
+.pdp__hero {
+  display: flex;
+  align-items: flex-start; // Required for sticky to work
+
+  @media (max-width: 991px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+// ---- Image side (sticky, full-bleed) ----
+.pdp__media {
+  width: 55%;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 70vh;
+  background: #f5f3ee;
+  overflow: hidden;
+
+  @media (max-width: 991px) {
+    width: 100%;
+    position: static;
+    height: 420px;
+  }
+
+  @media (max-width: 575px) {
+    height: 300px;
+  }
+}
+
+.pdp__badges {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+}
+
+.pdp__tag {
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 5px 12px;
+  border-radius: 3px;
+  background: $dark;
+  color: #fff;
+
+  &--gold {
+    background: $gold;
+    color: $dark;
+  }
+}
+
+// Image fill with padding so product isn't cropped
+.pdp__image-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+
+  @media (max-width: 575px) {
+    padding: 16px;
+  }
+}
+
+.pdp__img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.pdp__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// ---- Details side (naturally scrolls) ----
+.pdp__details {
+  width: 45%;
+  background: #fff;
+
+  @media (max-width: 991px) {
+    width: 100%;
+  }
+}
+
+.pdp__details-scroll {
+  padding: 40px 44px;
+  max-width: 540px;
+
+  @media (max-width: 1200px) {
+    padding: 32px 28px;
+    max-width: 100%;
+  }
+
+  @media (max-width: 575px) {
+    padding: 24px 18px;
+  }
+
+  // ---- Child component overrides ----
+  ::ng-deep {
+
+    // Brand label
+    .brand-box-suggection {
+      margin-bottom: 4px;
+      h5 span {
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 10px !important;
+        font-weight: 600 !important;
+        color: $gold !important;
+        text-transform: uppercase !important;
+        letter-spacing: 2.5px !important;
+      }
+    }
+
+    // Product title
+    .product-title-large {
+      font-family: 'Poppins', sans-serif !important;
+      font-size: 22px !important;
+      font-weight: 700 !important;
+      color: $dark !important;
+      line-height: 1.3 !important;
+      margin-bottom: 16px !important;
+
+      @media (max-width: 575px) { font-size: 18px !important; }
+    }
+
+    // Price section
+    .price-section-modern {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      margin-bottom: 18px !important;
+      padding-bottom: 18px !important;
+      border-bottom: 1px solid #eeebe5 !important;
+
+      .discount-badge {
+        background: $gold !important;
+        color: $dark !important;
+        font-size: 10px !important;
+        font-weight: 700 !important;
+        padding: 3px 8px !important;
+        border-radius: 3px !important;
+        order: 2;
+      }
+
+      .price-display {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+
+      .price-current {
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 26px !important;
+        font-weight: 700 !important;
+        color: $dark !important;
+      }
+
+      .price-old {
+        font-size: 15px !important;
+        color: #bbb !important;
+        text-decoration: line-through !important;
+      }
+    }
+
+    // Short description
+    .product-contain {
+      margin-bottom: 18px;
+      p {
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 13px !important;
+        color: #888 !important;
+        line-height: 1.75 !important;
+        margin: 0 !important;
+      }
+    }
+
+    // Variant attribute label
+    .product-package {
+      margin-bottom: 16px;
+
+      .product-title h4 {
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        color: #aaa !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1.2px !important;
+        margin-bottom: 10px !important;
+        border-bottom: none !important;
+
+        // Highlight the selected value (after the colon)
+        &::after { content: ''; }
+      }
+    }
+
+    // Radio-style variant (e.g. waist sizes) — styled as pill buttons
+    .digital-price {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+      margin-bottom: 16px !important;
+
+      .form-check {
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: unset !important;
+
+        // Hide native radio circle
+        .form-check-input[type="radio"] {
+          display: none !important;
+        }
+
+        .form-check-label {
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          min-width: 44px !important;
+          height: 36px !important;
+          padding: 0 14px !important;
+          border: 1.5px solid #ddd8d0 !important;
+          border-radius: 4px !important;
+          background: #fff !important;
+          color: $dark !important;
+          font-family: 'Poppins', sans-serif !important;
+          font-size: 12px !important;
+          font-weight: 600 !important;
+          cursor: pointer !important;
+          transition: all 0.2s !important;
+          user-select: none !important;
+
+          &:hover { border-color: $dark !important; }
+        }
+
+        // Checked state — sibling selector
+        .form-check-input[type="radio"]:checked + .form-check-label {
+          border-color: $dark !important;
+          background: $dark !important;
+          color: #fff !important;
+        }
+
+        // Disabled state
+        .form-check-input[type="radio"]:disabled + .form-check-label {
+          opacity: 0.35 !important;
+          cursor: not-allowed !important;
+          text-decoration: line-through !important;
+        }
+      }
+    }
+
+    // Variant size/text buttons — clean pill style
+    .select-package {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+      list-style: none !important;
+      padding: 0 !important;
+      margin: 0 0 16px !important;
+
+      li {
+        button {
+          min-width: 44px !important;
+          height: 36px !important;
+          padding: 0 14px !important;
+          border: 1.5px solid #ddd8d0 !important;
+          border-radius: 4px !important;
+          background: #fff !important;
+          color: $dark !important;
+          font-family: 'Poppins', sans-serif !important;
+          font-size: 12px !important;
+          font-weight: 600 !important;
+          cursor: pointer !important;
+          transition: all 0.2s !important;
+
+          &:hover { border-color: $dark !important; }
+        }
+
+        &.active button {
+          border-color: $dark !important;
+          background: $dark !important;
+          color: #fff !important;
+        }
+
+        &.disabled button {
+          opacity: 0.35 !important;
+          cursor: not-allowed !important;
+          text-decoration: line-through !important;
+        }
+      }
+
+      // Color swatches
+      &.color li button {
+        width: 28px !important;
+        height: 28px !important;
+        min-width: unset !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        border: 2px solid transparent !important;
+        box-shadow: 0 0 0 1.5px #ddd !important;
+      }
+
+      &.color li.active button {
+        box-shadow: 0 0 0 2px $dark !important;
+      }
+    }
+
+    // Quantity + wishlist row
+    .quantity-wishlist-section {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      margin-bottom: 16px !important;
+
+      .cart_qty,
+      .qty-box {
+        width: auto !important;
+        flex: none !important;
+      }
+
+      .modern-qty-selector {
+        display: flex;
+        align-items: center;
+        border: 1.5px solid #ddd8d0 !important;
+        border-radius: 6px !important;
+        overflow: hidden;
+        background: #faf9f6 !important;
+        width: auto !important;
+
+        .qty-btn {
+          width: 38px !important;
+          height: 40px !important;
+          background: transparent !important;
+          border: none !important;
+          color: $dark !important;
+          cursor: pointer !important;
+
+          &:hover { background: rgba($gold, 0.08) !important; }
+        }
+
+        .qty-input {
+          width: 42px !important;
+          height: 40px !important;
+          border: none !important;
+          text-align: center !important;
+          font-family: 'Poppins', sans-serif !important;
+          font-size: 14px !important;
+          font-weight: 600 !important;
+          color: $dark !important;
+          background: transparent !important;
+        }
+      }
+
+      .wishlist-btn-group .wishlist-btn {
+        width: 42px !important;
+        height: 42px !important;
+        border-radius: 6px !important;
+        border: 1.5px solid #ddd8d0 !important;
+        background: #fff !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+
+        i { font-size: 18px !important; color: $dark !important; }
+
+        &:hover {
+          border-color: $gold !important;
+          i { color: $gold !important; }
+        }
+      }
+    }
+
+    // CTA buttons — stacked full width
+    .modern-checkout-buttons,
+    .dynamic-checkout {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+      margin-bottom: 20px !important;
+
+      .btn-add-cart,
+      .scroll-button {
+        width: 100% !important;
+        padding: 14px !important;
+        border-radius: 6px !important;
+        border: 1.5px solid $dark !important;
+        background: transparent !important;
+        color: $dark !important;
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.8px !important;
+        text-transform: uppercase !important;
+        transition: all 0.2s !important;
+
+        i { color: $dark !important; }
+
+        &:hover:not(.disabled) {
+          background: $dark !important;
+          color: #fff !important;
+          i { color: #fff !important; }
+        }
+
+        &.disabled {
+          opacity: 0.4 !important;
+          cursor: not-allowed !important;
+        }
+      }
+
+      .btn-buy-now {
+        width: 100% !important;
+        padding: 14px !important;
+        border-radius: 6px !important;
+        border: none !important;
+        background: $dark !important;
+        color: #fff !important;
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.8px !important;
+        text-transform: uppercase !important;
+        transition: all 0.2s !important;
+
+        &:hover:not(:disabled) { background: $gold !important; color: $dark !important; }
+        &:disabled { opacity: 0.4 !important; }
+      }
+    }
+
+    // Progress / urgency bar
+    .progress-sec {
+      margin-bottom: 16px;
+      h6 { font-size: 12px !important; color: #999 !important; margin-bottom: 6px !important; }
+      .progress { height: 4px !important; border-radius: 2px !important; background: #eee !important; }
+      .progress-bar { background: $gold !important; }
+    }
+
+    // Size chart / delivery links
+    .size-delivery-info {
+      display: flex !important;
+      gap: 16px !important;
+      margin-bottom: 16px !important;
+      a {
+        font-size: 12px !important;
+        color: #888 !important;
+        text-decoration: none !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        i { font-size: 14px !important; }
+        &:hover { color: $dark !important; }
+      }
+    }
+  }
+}
+
+// ---- Collapsible accordion sections ----
+.pdp__sections {
+  border-top: 1px solid #eeebe5;
+  margin-top: 8px;
+}
+
+.pdp__section {
+  border-bottom: 1px solid #eeebe5;
+
+  &[open] summary::after {
+    transform: rotate(180deg);
+  }
+
+  summary {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: $dark;
+    padding: 14px 0;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    user-select: none;
+
+    &::-webkit-details-marker { display: none; }
+
+    &::after {
+      content: '\ea4e';
+      font-family: 'remixicon';
+      font-size: 16px;
+      color: #bbb;
+      transition: transform 0.25s ease;
+      text-transform: none;
+    }
+
+    &:hover { color: $gold; }
+  }
+
+  &-body {
+    padding: 0 0 14px;
+
+    // Hide the "Product Information" h4 inside pickup-box — it duplicates the summary
+    ::ng-deep {
+      .pickup-box .product-title { display: none; }
+
+      li, p, span, div {
+        font-family: 'Poppins', sans-serif;
+        font-size: 13px;
+        color: #888;
+      }
+    }
+  }
+}
+
+// ---- Description / tabs section ----
+.pdp__content {
+  padding: 48px 0;
+  border-top: 1px solid #eeebe5;
+  background: #faf9f6;
+
+  ::ng-deep {
+    .nav-tabs {
+      border-bottom: 2px solid #eee !important;
+      margin-bottom: 24px !important;
+
+      .nav-link {
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        color: #bbb !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1px !important;
+        padding: 10px 20px !important;
+        border: none !important;
+        border-bottom: 2px solid transparent !important;
+        background: none !important;
+        margin-bottom: -2px;
+
+        &:hover { color: $dark !important; }
+        &.active { color: $dark !important; border-bottom-color: $gold !important; }
+      }
+    }
+
+    .tab-content {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      color: #666;
+      line-height: 1.8;
+    }
+  }
+}

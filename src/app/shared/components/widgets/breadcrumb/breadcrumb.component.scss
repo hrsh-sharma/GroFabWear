@@ -1,0 +1,79 @@
+$gold: #C9A054;
+$dark: #1A2518;
+
+.bc-hero {
+  background: $dark;
+  padding: 36px 0;
+  text-align: center;
+
+  @media (max-width: 575px) {
+    padding: 28px 0;
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  // Breadcrumb trail — small, above the title
+  &__trail {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  &__link {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $gold;
+    }
+  }
+
+  &__sep {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.25);
+    user-select: none;
+  }
+
+  &__current {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: $gold;
+  }
+
+  // Page title — large, centered
+  &__title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+    letter-spacing: -0.3px;
+
+    @media (max-width: 767px) {
+      font-size: 24px;
+    }
+
+    @media (max-width: 575px) {
+      font-size: 20px;
+    }
+  }
+}
+
+// Dark mode (already dark, just tweak)
+html.dark {
+  .bc-hero {
+    background: #111;
+  }
+}

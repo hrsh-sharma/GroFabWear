@@ -1,0 +1,231 @@
+$gold: #C9A054;
+$dark: #1A2518;
+
+// =============================================
+// Sign In Link (not logged in)
+// =============================================
+.account-signin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: $dark;
+  transition: color 0.2s ease;
+  cursor: pointer;
+  white-space: nowrap;
+
+  i {
+    font-size: 20px;
+  }
+
+  .signin-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &:hover {
+    color: $gold;
+    text-decoration: none;
+  }
+}
+
+// =============================================
+// Account Widget (logged in)
+// =============================================
+.account-widget {
+  position: relative;
+
+  .account-trigger {
+    cursor: pointer;
+  }
+
+  .account-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $dark;
+    border: 2px solid $gold;
+    transition: border-color 0.2s;
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-letter {
+      color: $gold;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+    }
+  }
+
+  &:hover {
+    .account-avatar {
+      border-color: $gold;
+    }
+
+    .account-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+}
+
+// Dropdown Panel
+.account-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 190px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f0ede8;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all 0.25s ease;
+  z-index: 1000;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: 14px;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    transform: rotate(45deg);
+    border-left: 1px solid #f0ede8;
+    border-top: 1px solid #f0ede8;
+  }
+
+  .panel-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0ede8;
+
+    .panel-greeting {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: $dark;
+    }
+  }
+
+  .panel-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+    text-decoration: none;
+    transition: all 0.2s ease;
+
+    i {
+      font-size: 16px;
+      color: #aaa;
+      transition: color 0.2s;
+    }
+
+    &:hover {
+      background: #faf9f6;
+      color: $dark;
+
+      i {
+        color: $gold;
+      }
+    }
+
+    &--logout {
+      border-top: 1px solid #f0ede8;
+
+      &:hover {
+        color: #c0392b;
+
+        i {
+          color: #c0392b;
+        }
+      }
+    }
+  }
+}
+
+// Dark mode
+html.dark {
+  .account-signin {
+    color: #ddd;
+    &:hover { color: $gold; }
+  }
+
+  .account-widget .account-avatar {
+    background: #222;
+  }
+
+  .account-panel {
+    background: #1d1d22;
+    border-color: #333;
+
+    &::before {
+      background: #1d1d22;
+      border-color: #333;
+    }
+
+    .panel-header {
+      border-color: #333;
+      .panel-greeting { color: #eee; }
+    }
+
+    .panel-link {
+      color: #bbb;
+
+      &:hover {
+        background: #252528;
+        color: #fff;
+      }
+
+      &--logout {
+        border-color: #333;
+      }
+    }
+  }
+}
+
+// RTL
+body.rtl {
+  .account-panel {
+    right: auto;
+    left: 0;
+
+    &::before {
+      right: auto;
+      left: 14px;
+    }
+  }
+
+  .account-signin {
+    flex-direction: row-reverse;
+  }
+}
+
+// Mobile
+@media (max-width: 575px) {
+  .signin-text {
+    display: none;
+  }
+
+  .account-signin i {
+    font-size: 22px;
+  }
+}

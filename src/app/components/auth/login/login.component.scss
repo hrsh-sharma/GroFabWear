@@ -1,0 +1,328 @@
+$gold: #C9A054;
+$dark: #1A2518;
+
+// Hide breadcrumb on auth pages
+app-breadcrumb { display: none !important; }
+
+// =============================================
+// Auth — Split Screen Layout
+// =============================================
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.auth-split {
+  display: flex;
+  min-height: 100vh;
+  flex: 1;
+}
+
+// ---- Left: Brand Panel ----
+.auth-brand-panel {
+  width: 42%;
+  background: $dark;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  // Decorative rings
+  &::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border: 1px solid rgba($gold, 0.12);
+    border-radius: 50%;
+    top: -120px;
+    right: -120px;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba($gold, 0.08);
+    border-radius: 50%;
+    bottom: -100px;
+    left: -80px;
+    pointer-events: none;
+  }
+
+  @media (max-width: 767px) {
+    display: none;
+  }
+}
+
+.auth-brand-inner {
+  padding: 60px 52px;
+  position: relative;
+  z-index: 1;
+  text-align: left;
+}
+
+.auth-logo {
+  height: 48px;
+  margin-bottom: 52px;
+  filter: brightness(0) invert(1);
+  display: block;
+}
+
+.auth-brand-heading {
+  font-family: 'Poppins', sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+
+  span { color: $gold; }
+}
+
+.auth-brand-sub {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.75;
+  margin-bottom: 44px;
+  max-width: 320px;
+}
+
+.auth-brand-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+
+  i {
+    font-size: 16px;
+    color: $gold;
+    flex-shrink: 0;
+  }
+}
+
+// ---- Right: Form Panel ----
+.auth-form-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  padding: 60px 40px;
+  overflow-y: auto;
+
+  @media (max-width: 575px) {
+    padding: 40px 20px;
+  }
+}
+
+.auth-form-inner {
+  width: 100%;
+  max-width: 560px;
+}
+
+.auth-form-header {
+  margin-bottom: 36px;
+
+  h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: $dark;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+
+  p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    color: #999;
+    margin: 0;
+  }
+}
+
+// ---- Form Fields ----
+.auth-form {
+  .auth-field {
+    margin-bottom: 20px;
+
+    label {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      padding: 15px 18px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      color: $dark;
+      background: #faf9f6;
+      border: 1.5px solid #e8e5de;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+
+      &::placeholder { color: #bbb; }
+
+      &:focus {
+        background: #fff;
+        border-color: $gold;
+        box-shadow: 0 0 0 3px rgba($gold, 0.08);
+      }
+
+      &.error {
+        border-color: #e53e3e;
+        background: #fffafa;
+      }
+    }
+
+    .auth-error {
+      display: block;
+      font-size: 12px;
+      color: #e53e3e;
+      margin-top: 6px;
+    }
+  }
+}
+
+// ---- Options Row ----
+.auth-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.auth-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #777;
+  user-select: none;
+
+  input { display: none; }
+
+  .auth-cb-box {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #ddd;
+    border-radius: 3px;
+    background: #fff;
+    position: relative;
+    transition: all 0.2s;
+    flex-shrink: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 1px;
+      width: 5px;
+      height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) scale(0);
+      opacity: 0;
+      transition: all 0.15s;
+    }
+  }
+
+  input:checked + .auth-cb-box {
+    background: $dark;
+    border-color: $dark;
+    &::after { opacity: 1; transform: rotate(45deg) scale(1); }
+  }
+}
+
+.auth-forgot {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: $gold;
+  text-decoration: none;
+  font-weight: 500;
+
+  &:hover { text-decoration: underline; }
+}
+
+// ---- Submit Button ----
+.auth-submit {
+  margin-bottom: 28px;
+
+  ::ng-deep app-button {
+    width: 100%;
+
+    .auth-btn-primary,
+    button {
+      width: 100%;
+      padding: 16px 20px;
+      background: $dark;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+
+      i { font-size: 16px; }
+
+      &:hover:not(:disabled) { background: $gold; color: $dark; }
+      &:disabled { opacity: 0.4; cursor: not-allowed; }
+    }
+  }
+}
+
+// ---- Switch Link ----
+.auth-switch {
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #aaa;
+
+  a {
+    color: $dark;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 4px;
+
+    &:hover { color: $gold; }
+  }
+}

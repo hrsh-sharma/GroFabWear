@@ -1,0 +1,474 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+// Brand Colors
+$gold: #C9A054;
+$gold-light: #d4b06a;
+$gold-dark: #b08a3e;
+$dark-green: #1A2518;
+$dark-green-light: #2a3b28;
+
+// Product Box
+.product-box-modern {
+    position: relative;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    &:hover {
+        border-color: $gold;
+        box-shadow: 0 8px 28px rgba(26, 37, 24, 0.1);
+    }
+
+    // Badge
+    .product-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 10;
+        padding: 4px 10px;
+        border-radius: 3px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: #fff;
+
+        &.badge-sale {
+            background: $gold;
+        }
+
+        &.badge-featured {
+            background: $dark-green;
+        }
+
+        &.badge-trending {
+            background: $dark-green;
+        }
+
+        span {
+            display: block;
+        }
+    }
+
+    // Close Button
+    .product-close-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 10;
+
+        .close-button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+
+            &:hover {
+                background: #fff;
+                transform: scale(1.1);
+            }
+
+            i {
+                font-size: 16px;
+                color: #555;
+            }
+        }
+    }
+
+    // Image
+    .product-image-wrapper {
+        position: relative;
+        width: 100%;
+        background: #f9f9f8;
+        overflow: hidden;
+        aspect-ratio: 4 / 4;
+
+        .product-image-link {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        &:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        // Hover Actions
+        .product-hover-action {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%) translateY(12px);
+            z-index: 5;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            background: #fff;
+            border-radius: 6px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+            padding: 6px 14px;
+
+            .action-list {
+                display: flex;
+                align-items: center;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                gap: 4px;
+
+                .action-item {
+                    width: 34px;
+                    height: 34px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                    background: transparent;
+                    color: $dark-green;
+
+                    i {
+                        font-size: 18px;
+                        line-height: 1;
+                    }
+
+                    &:after {
+                        content: '';
+                        position: absolute;
+                        right: -3px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        height: 14px;
+                        width: 1px;
+                        background-color: #e0e0e0;
+                    }
+
+                    &:last-child:after {
+                        display: none;
+                    }
+
+                    &:hover {
+                        background: rgba($gold, 0.12);
+                        color: $gold-dark;
+                    }
+
+                    &.active {
+                        color: $gold;
+                    }
+                }
+            }
+        }
+
+        &:hover .product-hover-action {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+    }
+
+    // Product Info
+    .product-info {
+        padding: 14px 16px 16px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        gap: 2px;
+
+        @media (max-width: 768px) {
+            padding: 10px 12px 14px;
+        }
+
+        .product-brand {
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            color: $gold;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-name-description-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .product-name-link {
+            text-decoration: none;
+            color: inherit;
+
+            &:hover .product-name {
+                color: $gold-dark;
+            }
+        }
+
+        .product-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: $dark-green;
+            line-height: 1.4;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color 0.2s ease;
+
+            @media (max-width: 768px) {
+                font-size: 13px;
+            }
+        }
+
+        .product-description {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            color: #888;
+            line-height: 1.5;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-unit {
+            font-size: 11px;
+            color: #999;
+            font-weight: 500;
+        }
+
+        // Price
+        .product-price-section {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-top: 6px;
+
+            .product-price-current {
+                font-family: 'Poppins', sans-serif;
+                font-size: 18px;
+                font-weight: 700;
+                color: $dark-green;
+                line-height: 1;
+
+                @media (max-width: 768px) {
+                    font-size: 16px;
+                }
+            }
+
+            .product-price-old {
+                font-size: 13px;
+                color: #aaa;
+                text-decoration: line-through;
+                font-weight: 400;
+            }
+        }
+
+        // Rating & Stock
+        .product-rating-stock {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 6px;
+            padding-top: 8px;
+            border-top: 1px solid #f0ede8;
+
+            .rating-wrapper {
+                display: flex;
+                align-items: center;
+
+                ::ng-deep .product-rating {
+                    .star {
+                        font-size: 13px;
+                        color: $gold;
+                    }
+                }
+            }
+
+            .stock-status {
+                font-family: 'Poppins', sans-serif;
+                font-size: 10px;
+                font-weight: 600;
+                color: $dark-green;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                padding: 3px 8px;
+                background: rgba($dark-green, 0.08);
+                border-radius: 3px;
+            }
+
+            @media (max-width: 767px) {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+        }
+
+        // Add to Cart
+        .product-action {
+            margin-top: auto;
+            padding-top: 10px;
+            flex-shrink: 0;
+
+            ::ng-deep app-product-cart-button {
+                width: 100%;
+
+                button {
+                    width: 100%;
+                    padding: 10px 20px;
+                    border-radius: 5px;
+                    font-family: 'Poppins', sans-serif;
+                    font-weight: 600;
+                    font-size: 12px;
+                    text-transform: uppercase;
+                    letter-spacing: 1.2px;
+                    transition: all 0.25s ease;
+                    border: 1.5px solid $dark-green;
+                    background: $dark-green;
+                    color: #fff;
+                    cursor: pointer;
+
+                    &:hover {
+                        background: $gold;
+                        border-color: $gold;
+                        color: #fff;
+                        box-shadow: 0 4px 14px rgba($gold, 0.35);
+                    }
+
+                    &:active {
+                        background: $gold-dark;
+                        border-color: $gold-dark;
+                    }
+                }
+
+                .cart_qty.qty-box {
+                    .input-group {
+                        button {
+                            background: $dark-green !important;
+                            border: none !important;
+                            border-radius: 0 !important;
+
+                            i {
+                                color: #fff !important;
+                            }
+
+                            &:hover {
+                                background: $gold !important;
+                            }
+
+                            &:active {
+                                background: $gold-dark !important;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Dark Mode
+html.dark {
+    .product-box-modern {
+        background: #1a1a1a;
+        border-color: #2a2a2a;
+
+        &:hover {
+            border-color: $gold;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-image-wrapper {
+            background: #222;
+        }
+
+        .product-name {
+            color: #eee;
+        }
+
+        .product-description,
+        .product-unit {
+            color: #888;
+        }
+
+        .product-brand {
+            color: $gold-light;
+        }
+
+        .product-price-current {
+            color: #fff;
+        }
+
+        .product-rating-stock {
+            border-top-color: #333;
+
+            .stock-status {
+                color: $gold;
+                background: rgba($gold, 0.1);
+            }
+        }
+
+        .product-action {
+            ::ng-deep app-product-cart-button button {
+                background: $gold;
+                border-color: $gold;
+                color: $dark-green;
+
+                &:hover {
+                    background: $gold-light;
+                    border-color: $gold-light;
+                }
+            }
+        }
+    }
+}
+
+// RTL
+body.rtl {
+    .product-box-modern {
+        direction: rtl;
+
+        .product-badge {
+            left: auto;
+            right: 10px;
+        }
+
+        .product-close-btn {
+            right: auto;
+            left: 10px;
+        }
+    }
+}

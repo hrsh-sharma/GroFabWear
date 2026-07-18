@@ -1,0 +1,79 @@
+<app-breadcrumb [breadcrumb]="breadcrumb"></app-breadcrumb>
+
+<section class="auth-page">
+    <div class="auth-split">
+
+        <!-- Left: Brand Panel -->
+        <div class="auth-brand-panel">
+            <div class="auth-brand-inner">
+                <img src="assets/images/Grofab-icon.png" alt="GROFAB" class="auth-logo">
+                <h2 class="auth-brand-heading">Where Fashion<br><span>Meets Craft</span></h2>
+                <p class="auth-brand-sub">Premium ethnic wear curated for every occasion. Crafted with tradition, worn with pride.</p>
+                <div class="auth-brand-features">
+                    <div class="auth-feature"><i class="ri-shield-check-line"></i> Secure checkout</div>
+                    <div class="auth-feature"><i class="ri-truck-line"></i> Free delivery above ₹999</div>
+                    <div class="auth-feature"><i class="ri-refresh-line"></i> Easy 7-day returns</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Form Panel -->
+        <div class="auth-form-panel">
+            <div class="auth-form-inner">
+                <app-alert></app-alert>
+
+                <div class="auth-form-header">
+                    <h1>Welcome Back</h1>
+                    <p>Sign in to your account</p>
+                </div>
+
+                <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+
+                    <div class="auth-field">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" formControlName="email"
+                            placeholder="you@example.com"
+                            (input)="filterEmailCharacters($event)"
+                            pattern="[a-zA-Z0-9._\-+@]+"
+                            [class.error]="form.controls['email'].touched && form.controls['email'].invalid">
+                        <span class="auth-error" *ngIf="form.controls['email'].touched && form.controls['email'].errors?.['required']">Email is required</span>
+                        <span class="auth-error" *ngIf="form.controls['email'].touched && form.controls['email'].errors?.['email']">Invalid email address</span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" formControlName="password"
+                            placeholder="Enter your password"
+                            [class.error]="form.controls['password'].touched && form.controls['password'].invalid">
+                        <span class="auth-error" *ngIf="form.controls['password'].touched && form.controls['password'].errors?.['required']">Password is required</span>
+                    </div>
+
+                    <div class="auth-field" *ngIf="reCaptcha">
+                        <re-captcha formControlName="recaptcha"></re-captcha>
+                        <span class="auth-error" *ngIf="form.controls['recaptcha']?.touched && form.controls['recaptcha']?.errors?.['required']">ReCaptcha is required</span>
+                    </div>
+
+                    <div class="auth-options">
+                        <label class="auth-checkbox">
+                            <input type="checkbox" id="remeberme">
+                            <span class="auth-cb-box"></span>
+                            <span>Remember me</span>
+                        </label>
+                        <a [routerLink]="['/auth/forgot-password']" class="auth-forgot">Forgot password?</a>
+                    </div>
+
+                    <div class="auth-submit">
+                        <app-button [id]="'login_btn'" [class]="'auth-btn-primary'">
+                            {{ 'Login' | translate }} <i class="ri-arrow-right-line"></i>
+                        </app-button>
+                    </div>
+                </form>
+
+                <div class="auth-switch">
+                    Don't have an account? <a [routerLink]="['/auth/register']">Create one</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

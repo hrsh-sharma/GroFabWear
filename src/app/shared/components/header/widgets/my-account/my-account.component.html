@@ -1,0 +1,38 @@
+<!-- Not logged in — simple Sign In link -->
+<ng-container *ngIf="!(isAuthenticated$ | async)">
+    <a [routerLink]="['/auth/login']" class="account-signin" *ngIf="style == 'basic'">
+        <i class="ri-user-line"></i>
+        <span class="signin-text">Sign In</span>
+    </a>
+</ng-container>
+
+<!-- Logged in — dropdown with account/logout -->
+<ng-container *ngIf="(isAuthenticated$ | async)">
+    <div class="account-widget" *ngIf="style == 'basic'">
+        <div class="account-trigger">
+            <div class="account-avatar">
+                <img [src]="(user$ | async)?.profile_image?.original_url" class="avatar-img" alt="profile"
+                    *ngIf="(user$ | async)?.profile_image && (user$ | async)?.profile_image?.original_url else initialsBlock">
+                <ng-template #initialsBlock>
+                    <span class="avatar-letter">{{ (user$ | async)?.name?.charAt(0)?.toString()?.toUpperCase() }}</span>
+                </ng-template>
+            </div>
+        </div>
+        <div class="account-panel">
+            <div class="panel-header">
+                <span class="panel-greeting">Hello, {{ ((user$ | async)?.name || '')?.split(' ')?.[0] }}</span>
+            </div>
+            <a [routerLink]="['/account/dashboard']" class="panel-link">
+                <i class="ri-layout-grid-line"></i> My Account
+            </a>
+            <a href="javascript:void(0)" (click)="confirmationModal.openModal()" class="panel-link panel-link--logout">
+                <i class="ri-logout-box-r-line"></i> Logout
+            </a>
+        </div>
+    </div>
+</ng-container>
+
+<app-confirmation-modal
+    #confirmationModal
+    (confirmed)="logout()">
+</app-confirmation-modal>

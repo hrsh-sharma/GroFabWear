@@ -1,0 +1,29 @@
+.gf-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+
+  &__spinner {
+    position: absolute;
+    inset: 0;
+    border: 2.5px solid #e8e5de;
+    border-top-color: #C9A054;
+    border-radius: 50%;
+    animation: gf-spin 0.8s linear infinite;
+  }
+
+  &__logo {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+}
+
+@keyframes gf-spin {
+  to { transform: rotate(360deg); }
+}

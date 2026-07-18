@@ -1,0 +1,97 @@
+<!-- Full-width split layout -->
+<section class="ct">
+    <div class="ct__split">
+        <!-- Left: Info panel -->
+        <div class="ct__info">
+            <div class="ct__info-inner">
+                <span class="ct__label">Get In Touch</span>
+                <h1 class="ct__heading">We'd Love to<br>Hear From <span>You</span></h1>
+                <p class="ct__desc">Have a question, feedback, or just want to say hello? Reach out to us through any of the channels below.</p>
+
+                <div class="ct__details">
+                    <div class="ct__detail">
+                        <i class="ri-mail-line"></i>
+                        <div>
+                            <span class="ct__detail-label">Email</span>
+                            <a href="mailto:info&#64;grofabwear.com">info&#64;grofabwear.com</a>
+                        </div>
+                    </div>
+                    <div class="ct__detail">
+                        <i class="ri-phone-line"></i>
+                        <div>
+                            <span class="ct__detail-label">Phone</span>
+                            <a href="tel:+918679607377">+91 9996064541</a>
+                        </div>
+                    </div>
+                    <div class="ct__detail">
+                        <i class="ri-map-pin-line"></i>
+                        <div>
+                            <span class="ct__detail-label">Office</span>
+                            <span>Plot No. 931/1<br>Ambala Road, Purvi Bazar<br>Sarsawa, Saharanpur, Uttar Pradesh – 247232<br>India</span>
+                        </div>
+                    </div>
+                    <div class="ct__detail">
+                        <i class="ri-time-line"></i>
+                        <div>
+                            <span class="ct__detail-label">Working Hours</span>
+                            <span>Mon – Sat, 10:00 AM – 7:00 PM</span>
+                        </div>
+                    </div>
+                    <div class="ct__detail">
+                        <i class="ri-information-line"></i>
+                        <div>
+                            <span class="ct__detail-label">GST</span>
+                            <span>09AAMCG1908Q1ZY</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Form panel -->
+        <div class="ct__form-panel">
+            <div class="ct__form-inner">
+                <h2 class="ct__form-title">Send us a Message</h2>
+                <p class="ct__form-sub">Fill out the form and our team will get back to you within 24 hours.</p>
+
+                <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="ct__form">
+                    <div class="ct__field">
+                        <label>Full Name</label>
+                        <input type="text" formControlName="name" placeholder="Your name"
+                            (input)="filterSpecialCharacters($event, 'name')" pattern="[a-zA-Z\s]+"
+                            [class.error]="contactForm.get('name')?.invalid && contactForm.get('name')?.touched">
+                        <span class="ct__error" *ngIf="contactForm.get('name')?.invalid && contactForm.get('name')?.touched">Only letters and spaces allowed</span>
+                    </div>
+
+                    <div class="ct__field-row">
+                        <div class="ct__field">
+                            <label>Email</label>
+                            <input type="email" formControlName="email" placeholder="you@example.com"
+                                (input)="filterEmailCharacters($event)" pattern="[a-zA-Z0-9._\-+@]+"
+                                [class.error]="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
+                            <span class="ct__error" *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">Enter a valid email</span>
+                        </div>
+                        <div class="ct__field">
+                            <label>Phone</label>
+                            <input type="tel" formControlName="phone" placeholder="10-digit number"
+                                (input)="filterPhoneNumber($event)" maxlength="10" pattern="[0-9]{10}"
+                                [class.error]="contactForm.get('phone')?.invalid && contactForm.get('phone')?.touched">
+                            <span class="ct__error" *ngIf="contactForm.get('phone')?.invalid && contactForm.get('phone')?.touched">Must be 10 digits</span>
+                        </div>
+                    </div>
+
+                    <div class="ct__field">
+                        <label>Message</label>
+                        <textarea formControlName="message" placeholder="How can we help you?" rows="5"
+                            [class.error]="contactForm.get('message')?.invalid && contactForm.get('message')?.touched"></textarea>
+                        <span class="ct__error" *ngIf="contactForm.get('message')?.invalid && contactForm.get('message')?.touched">Message is required</span>
+                    </div>
+
+                    <button type="submit" class="ct__submit" [disabled]="contactForm.invalid">
+                        Send Message <i class="ri-arrow-right-line"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,73 @@
+<div class="dash">
+    <!-- Greeting -->
+    <div class="dash__greeting">
+        <div>
+            <h1 class="dash__hello">Hello, {{ (user$ | async)?.name | titleCase }}</h1>
+            <p class="dash__sub">Here's what's happening with your account.</p>
+        </div>
+        <button class="dash__edit-btn" (click)="ProfileModal.openModal()">
+            <i class="ri-edit-line"></i> Edit Profile
+        </button>
+    </div>
+
+    <!-- Profile Info -->
+    <div class="dash__card">
+        <h3 class="dash__card-title">Profile Information</h3>
+        <div class="dash__info-grid">
+            <div class="dash__info">
+                <span class="dash__info-label">Full Name</span>
+                <span class="dash__info-value">{{ (user$ | async)?.name | titleCase }}</span>
+            </div>
+            <div class="dash__info">
+                <span class="dash__info-label">Email</span>
+                <span class="dash__info-value">{{ (user$ | async)?.email }}</span>
+            </div>
+            <div class="dash__info">
+                <span class="dash__info-label">Phone</span>
+                <span class="dash__info-value">{{ (user$ | async)?.country_code }} {{ (user$ | async)?.phone }}</span>
+            </div>
+            <div class="dash__info">
+                <span class="dash__info-label">Password</span>
+                <span class="dash__info-value">
+                    ●●●●●●●●
+                    <a href="javascript:void(0)" class="dash__change-pw" (click)="PasswordModal.openModal()">Change</a>
+                </span>
+            </div>
+        </div>
+
+        <!-- Address row -->
+        <div class="dash__info dash__info--full" *ngIf="address">
+            <span class="dash__info-label">Default Address</span>
+            <span class="dash__info-value">
+                <span *ngIf="address.flat_no">{{ address.flat_no }}, </span>
+                <span *ngIf="address.building">{{ address.building }}, </span>
+                <span *ngIf="address.road">{{ address.road }}, </span>
+                {{ address.street }}, {{ address.city }}, {{ address.area }} {{ address.pincode }}
+            </span>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <h3 class="dash__section-title">Quick Actions</h3>
+    <div class="dash__actions">
+        <div class="dash__action" (click)="navigateTo('order')">
+            <div class="dash__action-icon"><i class="ri-shopping-bag-line"></i></div>
+            <div>
+                <h4 class="dash__action-title">My Orders</h4>
+                <p class="dash__action-desc">Track & manage orders</p>
+            </div>
+            <i class="ri-arrow-right-s-line dash__action-arrow"></i>
+        </div>
+        <div class="dash__action" (click)="navigateTo('addresses')">
+            <div class="dash__action-icon dash__action-icon--teal"><i class="ri-map-pin-line"></i></div>
+            <div>
+                <h4 class="dash__action-title">Saved Addresses</h4>
+                <p class="dash__action-desc">Manage delivery addresses</p>
+            </div>
+            <i class="ri-arrow-right-s-line dash__action-arrow"></i>
+        </div>
+    </div>
+</div>
+
+<app-edit-profile-modal #profileModal></app-edit-profile-modal>
+<app-change-password-modal #passwordModal></app-change-password-modal>

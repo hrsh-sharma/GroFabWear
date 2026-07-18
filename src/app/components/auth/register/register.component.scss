@@ -1,0 +1,384 @@
+$gold: #C9A054;
+$dark: #1A2518;
+
+// Hide breadcrumb on auth pages
+app-breadcrumb { display: none !important; }
+
+// =============================================
+// Auth — Split Screen Layout (Register)
+// =============================================
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.auth-split {
+  display: flex;
+  min-height: 100vh;
+  flex: 1;
+}
+
+// ---- Left: Brand Panel ----
+.auth-brand-panel {
+  width: 38%;
+  background: $dark;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border: 1px solid rgba($gold, 0.12);
+    border-radius: 50%;
+    top: -120px;
+    right: -120px;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba($gold, 0.08);
+    border-radius: 50%;
+    bottom: -100px;
+    left: -80px;
+    pointer-events: none;
+  }
+
+  @media (max-width: 991px) {
+    display: none;
+  }
+}
+
+.auth-brand-inner {
+  padding: 60px 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-logo {
+  height: 44px;
+  margin-bottom: 48px;
+  filter: brightness(0) invert(1);
+  display: block;
+}
+
+.auth-brand-heading {
+  font-family: 'Poppins', sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 18px;
+  letter-spacing: -0.3px;
+
+  span { color: $gold; }
+}
+
+.auth-brand-sub {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1.8;
+  margin-bottom: 40px;
+  max-width: 300px;
+}
+
+.auth-brand-features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+
+  i {
+    font-size: 16px;
+    color: $gold;
+    flex-shrink: 0;
+  }
+}
+
+// ---- Right: Form Panel ----
+.auth-form-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  padding: 56px 48px;
+  overflow-y: auto;
+
+  @media (max-width: 575px) {
+    padding: 40px 20px;
+  }
+}
+
+.auth-form-inner {
+  width: 100%;
+  max-width: 480px;
+}
+
+.auth-form-header {
+  margin-bottom: 32px;
+
+  h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: $dark;
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+
+  p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #999;
+    margin: 0;
+  }
+}
+
+// ---- Form Fields ----
+.auth-form {
+  .auth-field {
+    margin-bottom: 18px;
+
+    label {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      padding: 12px 15px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      color: $dark;
+      background: #faf9f6;
+      border: 1.5px solid #e8e5de;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+
+      &::placeholder { color: #bbb; }
+
+      &:focus {
+        background: #fff;
+        border-color: $gold;
+        box-shadow: 0 0 0 3px rgba($gold, 0.08);
+      }
+
+      &.error {
+        border-color: #e53e3e;
+        background: #fffafa;
+      }
+    }
+
+    .auth-error {
+      display: block;
+      font-size: 12px;
+      color: #e53e3e;
+      margin-top: 5px;
+    }
+  }
+
+  // Two-column row for password fields
+  .auth-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+
+    @media (max-width: 575px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // Phone field with country code
+  .phone-field {
+    .phone-input-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .country-select {
+      flex-shrink: 0;
+      width: 110px;
+
+      ::ng-deep {
+        .select2-container {
+          width: 100% !important;
+
+          .select2-selection {
+            height: 46px;
+            border: 1.5px solid #e8e5de !important;
+            border-radius: 6px !important;
+            background: #faf9f6 !important;
+            display: flex;
+            align-items: center;
+
+            &:focus-within {
+              border-color: $gold !important;
+              background: #fff !important;
+            }
+          }
+
+          .select2-selection__rendered {
+            padding: 0 10px !important;
+            line-height: 46px !important;
+          }
+        }
+      }
+    }
+
+    .country-opt {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+
+      .iti-flag { width: 18px; height: 13px; }
+    }
+
+    input[type="tel"] { flex: 1; }
+  }
+
+  // Terms checkbox
+  .auth-terms {
+    margin-bottom: 24px;
+  }
+}
+
+// ---- Checkbox ----
+.auth-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #777;
+  user-select: none;
+  line-height: 1.5;
+
+  input { display: none; }
+
+  .auth-cb-box {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    border: 1.5px solid #ddd;
+    border-radius: 3px;
+    background: #fff;
+    position: relative;
+    transition: all 0.2s;
+    margin-top: 2px;
+
+    &.cb-error { border-color: #e53e3e; }
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 1px;
+      width: 5px;
+      height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) scale(0);
+      opacity: 0;
+      transition: all 0.15s;
+    }
+  }
+
+  input:checked + .auth-cb-box {
+    background: $dark;
+    border-color: $dark;
+    &::after { opacity: 1; transform: rotate(45deg) scale(1); }
+  }
+
+  a {
+    color: $gold;
+    font-weight: 600;
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+  }
+}
+
+// ---- Submit Button ----
+.auth-submit {
+  margin-bottom: 24px;
+
+  ::ng-deep app-button {
+    width: 100%;
+
+    .auth-btn-primary,
+    button {
+      width: 100%;
+      padding: 14px 20px;
+      background: $dark;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+
+      i { font-size: 16px; }
+
+      &:hover:not(:disabled) { background: $gold; color: $dark; }
+      &:disabled { opacity: 0.4; cursor: not-allowed; }
+    }
+  }
+}
+
+// ---- Switch Link ----
+.auth-switch {
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #aaa;
+
+  a {
+    color: $dark;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 4px;
+
+    &:hover { color: $gold; }
+  }
+}

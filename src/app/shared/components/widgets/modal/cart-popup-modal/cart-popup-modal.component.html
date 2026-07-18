@@ -1,0 +1,75 @@
+<ng-template #cartPopupModal let-modal>
+  <div class="modal-content popup-wrap">
+    <!-- Close -->
+    <button type="button" class="popup-close" (click)="modal.dismiss('Cross click')" aria-label="Close">
+      <i class="ri-close-line"></i>
+    </button>
+
+    <div class="popup-body" *ngIf="product">
+      <!-- Image -->
+      <div class="popup-img-wrap">
+        <img [src]="product?.product_thumbnail ? product?.product_thumbnail?.original_url : 'assets/images/product.png'"
+          [alt]="product?.name">
+      </div>
+
+      <!-- Info -->
+      <div class="popup-info">
+        <!-- Name + Price Row -->
+        <div class="popup-header-row">
+          <div>
+            <h4 class="popup-name">{{ product?.name }}</h4>
+            <p class="popup-desc" *ngIf="product?.short_description">{{ product?.short_description }}</p>
+          </div>
+          <div class="popup-price">{{ currentPrice | currencySymbol }}</div>
+        </div>
+
+        <!-- Rating -->
+        <div class="popup-rating">
+          <ngb-rating [rate]="product?.rating_count || 0" [readonly]="true" [max]="5"></ngb-rating>
+          <span class="popup-stock" *ngIf="product?.stock_status === 'in_stock'">In Stock</span>
+        </div>
+
+        <!-- Specs -->
+        <div class="popup-specs" *ngIf="product?.sku">
+          <span class="spec-tag">SKU: {{ product?.sku }}</span>
+          <span class="spec-tag" *ngIf="product?.quantity">{{ product?.quantity }} left</span>
+        </div>
+
+        <!-- Attributes -->
+        <div class="popup-attr" *ngFor="let attribute of productAttributes">
+          <div *ngIf="availableAttributeValues[attribute.id]?.length">
+            <span class="attr-label">{{ attribute.name }}: <strong>{{ selectedAttributeValues[attribute.id]?.value }}</strong></span>
+            <div class="attr-options">
+              <button *ngFor="let attrValue of availableAttributeValues[attribute.id]" class="attr-btn"
+                [class.active]="selectedAttributeValues[attribute.id]?.id === attrValue.id"
+                [attr.data-style]="attribute.style"
+                (click)="selectAttributeValue(attribute.id, attrValue)">
+                {{ attrValue.value }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="popup-actions">
+          <div class="qty-group">
+            <button type="button" (click)="updateQuantity(-1)"><i class="ri-subtract-line"></i></button>
+            <span class="qty-val">{{ quantity }}</span>
+            <button type="button" (click)="updateQuantity(1)"><i class="ri-add-line"></i></button>
+          </div>
+
+          <button type="button" class="btn-wishlist" (click)="toggleWishlist(product)" [class.active]="product.is_wishlist">
+            <i class="ri-heart-3-line" *ngIf="!product.is_wishlist"></i>
+            <i class="ri-heart-3-fill" *ngIf="product.is_wishlist"></i>
+          </button>
+
+          <button type="button" class="btn-cart" (click)="addToCart()" [disabled]="addToCartLoader">
+            <span class="spinner-border spinner-border-sm" *ngIf="addToCartLoader"></span>
+            <ng-container *ngIf="!addToCartLoader">Add To Cart</ng-container>
+            <ng-container *ngIf="addToCartLoader">Adding...</ng-container>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

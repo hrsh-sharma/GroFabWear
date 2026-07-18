@@ -1,0 +1,100 @@
+$gold: #C9A054;
+$dark: #1A2518;
+
+// Hide breadcrumb
+:host ::ng-deep app-breadcrumb { display: none !important; }
+
+.acct-page {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #f8f7f4;
+}
+
+.acct-layout {
+  display: flex;
+  min-height: 60vh;
+}
+
+// ---- Sidebar ----
+.acct-sidebar {
+  width: 260px;
+  background: #fff;
+  border-right: 1px solid #eee;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+
+  @media (max-width: 991px) {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    z-index: 1050;
+    height: 100vh;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+    transition: left 0.3s ease;
+
+    &.open { left: 0; }
+  }
+}
+
+// ---- Main ----
+.acct-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.acct-mobile-bar {
+  padding: 16px 20px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+
+  .acct-menu-toggle {
+    background: none;
+    border: 1.5px solid #ddd;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: $dark;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    i { font-size: 18px; }
+
+    &:hover { border-color: $dark; }
+  }
+}
+
+.acct-content {
+  padding: 40px 48px;
+  position: relative;
+  min-height: 400px;
+
+  @media (max-width: 1200px) { padding: 32px 28px; }
+  @media (max-width: 575px) { padding: 24px 16px; }
+
+}
+
+// ---- Overlay ----
+.acct-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1040;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+}

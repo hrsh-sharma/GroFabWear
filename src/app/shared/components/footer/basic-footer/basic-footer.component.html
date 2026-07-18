@@ -1,0 +1,158 @@
+<footer class="site-footer">
+    <!-- Top bar — Newsletter -->
+    <div class="footer-newsletter-bar">
+        <div class="container-fluid-lg">
+            <div class="newsletter-row">
+                <div class="newsletter-text">
+                    <i class="ri-mail-send-line"></i>
+                    <div>
+                        <h4>Stay in the loop</h4>
+                        <p>Exclusive offers, new arrivals & style tips — straight to your inbox.</p>
+                    </div>
+                </div>
+                <div class="newsletter-form-inline">
+                    <input type="email" placeholder="Enter your email" [formControl]="email" (keyup.enter)="submitNewsletter()">
+                    <button type="button" (click)="submitNewsletter()" [disabled]="isSubmitting">
+                        <span *ngIf="!isSubmitting">Subscribe</span>
+                        <span *ngIf="isSubmitting">...</span>
+                    </button>
+                </div>
+            </div>
+            <div class="newsletter-error" *ngIf="email.touched && email.errors?.['email']">
+                Please enter a valid email address
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Footer -->
+    <div class="footer-main">
+        <div class="container-fluid-lg">
+            <div class="footer-grid">
+                <!-- Company Info -->
+                <div class="footer-col footer-col--brand">
+                    <a routerLink="/" class="footer-logo">
+                        <img src="assets/images/Grofab-icon.png" alt="Logo" class="footer-logo-img">
+                    </a>
+                    <p class="footer-tagline">Premium fashion for every occasion. Quality craftsmanship, modern designs.</p>
+                    <div class="footer-socials">
+                        <a href="https://www.facebook.com/grofabwear" target="_blank" title="Facebook"><i class="ri-facebook-fill"></i></a>
+                        <a href="https://www.instagram.com/grofabwear" target="_blank" title="Instagram"><i class="ri-instagram-fill"></i></a>
+                        <a href="https://x.com/grofabwear" target="_blank" title="X"><i class="ri-twitter-x-fill"></i></a>
+                        <a href="https://www.pinterest.com/grofabwear" target="_blank" title="Pinterest"><i class="ri-pinterest-fill"></i></a>
+                        <a href="https://www.youtube.com/@grofabwear" target="_blank" title="Youtube"><i class="ri-youtube-fill"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a routerLink="/page/about-us" href="/page/about-us">About Us</a></li>
+                        <li><a routerLink="/Contact-Us" href="/Contact-Us">Contact Us</a></li>
+                        <li><a routerLink="/shipping-policy" href="/shipping-policy">Shipping Policy</a></li>
+                        <li><a routerLink="/return-policy" href="/return-policy">Return Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div class="footer-col">
+                    <h5 class="footer-heading">Legal</h5>
+                    <ul class="footer-links">
+                        <li><a routerLink="/term-condition" href="/term-condition">Terms & Conditions</a></li>
+                        <li><a routerLink="/privacy-policy" href="/privacy-policy">Privacy Policy</a></li>
+                        <li><a routerLink="/refund-and-cancellation" href="/refund-and-cancellation">Refund & Cancellation</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="footer-col">
+                    <h5 class="footer-heading">Get In Touch</h5>
+                    <ul class="footer-contact-list">
+                        <li>
+                            <i class="ri-mail-line"></i>
+                            <a href="mailto:info&#64;grofabwear.com">info&#64;grofabwear.com</a>
+                        </li>
+                        <li>
+                            <i class="ri-phone-line"></i>
+                            <a href="tel:+918679607377">+91 9996064541</a>
+                        </li>
+                        <li>
+                            <i class="ri-map-pin-line"></i>
+                            <span><strong>GROFAB TECHLABS PRIVATE LIMITED</strong><br>Plot No. 931/1<br>Ambala Road, Purvi Bazar<br>Sarsawa, Saharanpur, Uttar Pradesh – 247232<br>India</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+        <div class="container-fluid-lg">
+            <div class="footer-bottom-content">
+                <div class="footer-company-name">GROFAB TECHLABS PRIVATE LIMITED</div>
+                <div class="footer-copyright" *ngIf="data?.footer?.footer_copyright">
+                    <app-footer-copyright [data]="data"></app-footer-copyright>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <div class="footer-seo">
+        <div class="container-fluid-lg">
+            <div class="seo-content">
+                <h2>Online Clothing Store for Men and Women</h2>
+                <p>In today’s fast-moving world, fashion is more than just clothing, it’s a way to express individuality. Grofabwear brings you a modern and stylish collection of online clothing for men and women, designed to combine comfort, quality, and trend-forward designs. Whether you’re upgrading your everyday wardrobe or looking for statement pieces, our collection offers something for every style preference.</p>
+                <p>From <a href="https://grofabwear.com/collections/shirt" target="_blank">men’s casual wear</a> like oversized t-shirts, hoodies, and graphic prints to <a href="https://grofabwear.com/collections/women-s-t-shirts" target="_blank">women’s trendy outfits</a> that blend elegance with comfort, our online fashion store ensures you stay effortlessly stylish.</p>
+
+                <h3>Discover Trendy Fashion for Every Occasion</h3>
+                <p>Style should adapt to your lifestyle, and that’s exactly what we focus on. Our clothing range is carefully curated to suit different occasions, moods, and personal styles.</p>
+
+                <h4>Everyday Casual Wear</h4>
+                <p>Comfort meets style in our everyday collection. Designed for daily use, our casual outfits are lightweight, breathable, and easy to style, making them perfect for work, college, or casual outings.</p>
+
+                <h4>Modern Streetwear Collection</h4>
+                <p>Streetwear continues to dominate global fashion trends. Our collection includes bold designs, oversized fits, and graphic elements that help you stand out while staying comfortable.</p>
+
+                <h3>Affordable Online Fashion Without Compromise</h3>
+                <p>Looking good doesn’t have to be expensive. At Grofabwear, we believe fashion should be accessible to everyone.</p>
+
+                <h4>Quality You Can Trust</h4>
+                <p>We use high-quality fabrics that ensure durability and comfort. Each piece is crafted to maintain its look and feel even after multiple washes.</p>
+
+                <h4>Budget-Friendly Styles</h4>
+                <p>Our pricing is designed to give you the best value without compromising on design or quality. You can explore affordable clothing online and build a stylish wardrobe without overspending.</p>
+
+                <h3>Stay Updated with the Latest Trends</h3>
+                <p>Fashion trends evolve quickly, and staying updated is essential. Grofabwear ensures that you always have access to the latest styles in men’s and women’s fashion online.</p>
+
+                <h4>Seasonal Fashion Collections</h4>
+                <p>Our collections are updated regularly to match seasonal trends, offering everything from summer essentials to cozy winter wear.</p>
+
+                <h4>Contemporary Designs</h4>
+                <p>We focus on modern cuts, minimal aesthetics, and eye-catching prints that align with current fashion preferences.</p>
+
+                <h3>Why Choose Grofabwear?</h3>
+                <p>With so many online clothing options available, choosing the right brand matters. Grofabwear stands out by offering a balance of style, comfort, and affordability.</p>
+                <ul>
+                    <li>Wide range of men’s and women’s clothing</li>
+                    <li>Trend-focused designs for modern fashion lovers</li>
+                    <li>Comfortable and durable fabrics</li>
+                    <li>Affordable pricing for everyday wear</li>
+                    <li>Easy and seamless online shopping experience</li>
+                </ul>
+
+                <h3>Upgrade Your Style Today</h3>
+                <p>Your wardrobe should reflect your personality and confidence. Explore Grofabwear’s <a href="https://grofabwear.com/collections" target="_blank">latest collection of fashionable clothing for men and women online</a> and discover styles that fit your lifestyle.</p>
+                <p>Whether you prefer casual comfort or bold fashion statements, Grofabwear makes it easy to find clothing that keeps you stylish every day.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top-btn" [class.show]="showBackToTop" (click)="scrollToTop()" type="button" title="Back to Top">
+        <i class="ri-arrow-up-line"></i>
+    </button>
+
+</footer>

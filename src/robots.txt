@@ -1,0 +1,30 @@
+# robots.txt for grofabwear.com
+# Optimized for SEO
+
+User-agent: *
+
+# Sitemap
+Sitemap: https://grofabwear.com/sitemap.xml
+
+# Block system & backend paths
+Disallow: /admin/
+Disallow: /private/
+Disallow: /api/
+
+# Block user-specific pages (no SEO value)
+Disallow: /checkout
+Disallow: /order/
+Disallow: /success
+Disallow: /account/
+
+# Block authentication pages
+Disallow: /auth/
+
+# Block search pages (duplicate/low value)
+Disallow: /search
+
+# Block seller/marketplace URLs (single-brand store — compliance)
+Disallow: /seller/
+
+# Optional: block all URL parameters (use only if no SEO value pages use parameters)
+# Disallow: /*?*

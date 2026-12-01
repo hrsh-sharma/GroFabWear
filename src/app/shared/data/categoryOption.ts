@@ -1,5 +1,5 @@
 export const CategoryOption: any[] = [
-   
+
     {
         "id": 60,
         "name": "Active Style",
@@ -1331,13 +1331,13 @@ export const CategoryOption: any[] = [
         "parent": null
     },
     {
-        "id": 121,
-        "name": "Summer Collection",
-        "slug": "summer-collection",
+        "id": 120,
+        "name": "Winter Essentials",
+        "slug": "winter-essentials",
         "meta_title": null,
         "meta_description": null,
         "category_meta_image_id": null,
-        "description": "Summer Collection",
+        "description": null,
         "category_image_id": null,
         "category_icon_id": null,
         "status": 1,
@@ -1345,12 +1345,12 @@ export const CategoryOption: any[] = [
         "commission_rate": null,
         "parent_id": null,
         "created_by_id": 1,
-        "created_at": "2026-04-08T07:33:56.000000Z",
-        "updated_at": "2026-04-08T07:33:56.000000Z",
+        "created_at": "2025-12-19T11:00:09.000000Z",
+        "updated_at": "2025-12-19T11:00:09.000000Z",
         "deleted_at": null,
         "is_allow_all_zone": 1,
         "blogs_count": 0,
-        "products_count": 19,
+        "products_count": 175,
         "category_image": null,
         "category_meta_image": null,
         "category_icon": null,
@@ -1359,7 +1359,7 @@ export const CategoryOption: any[] = [
                 "id": 1,
                 "name": "India",
                 "pivot": {
-                    "category_id": 121,
+                    "category_id": 120,
                     "zone_id": 1
                 }
             },
@@ -1367,7 +1367,7 @@ export const CategoryOption: any[] = [
                 "id": 2,
                 "name": "Adajan",
                 "pivot": {
-                    "category_id": 121,
+                    "category_id": 120,
                     "zone_id": 2
                 }
             }
@@ -1376,5 +1376,51 @@ export const CategoryOption: any[] = [
         "subcategories": [],
         "parent": null
     },
-  
-        ];
+    // {
+    //     "id": 121,
+    //     "name": "Summer Collection",
+    //     "slug": "summer-collection",
+    //     "meta_title": null,
+    //     "meta_description": null,
+    //     "category_meta_image_id": null,
+    //     "description": "Summer Collection",
+    //     "category_image_id": null,
+    //     "category_icon_id": null,
+    //     "status": 1,
+    //     "type": "product",
+    //     "commission_rate": null,
+    //     "parent_id": null,
+    //     "created_by_id": 1,
+    //     "created_at": "2026-04-08T07:33:56.000000Z",
+    //     "updated_at": "2026-04-08T07:33:56.000000Z",
+    //     "deleted_at": null,
+    //     "is_allow_all_zone": 1,
+    //     "blogs_count": 0,
+    //     "products_count": 19,
+    //     "category_image": null,
+    //     "category_meta_image": null,
+    //     "category_icon": null,
+    //     "zones": [
+    //         {
+    //             "id": 1,
+    //             "name": "India",
+    //             "pivot": {
+    //                 "category_id": 121,
+    //                 "zone_id": 1
+    //             }
+    //         },
+    //         {
+    //             "id": 2,
+    //             "name": "Adajan",
+    //             "pivot": {
+    //                 "category_id": 121,
+    //                 "zone_id": 2
+    //             }
+    //         }
+    //     ],
+    //     "exclude_zones": [],
+    //     "subcategories": [],
+    //     "parent": null
+    // },
+
+];

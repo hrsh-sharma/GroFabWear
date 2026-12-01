@@ -31,7 +31,7 @@ export class DenverComponent implements OnInit, OnDestroy, AfterViewInit {
   public productSlider4Item = data.productSlider;
   
   // Featured Products by ID - Men's essentials (top row after banner)
-  public featuredProductIds: number[] = [2838, 2839, 2840, 2841];
+  public featuredProductIds: number[] = [3052, 5291, 5293, 5292];
   // Featured Products 2 - Mixed men's styles
   public featuredProductIds2: number[] = [2842, 2843, 2845, 2846];
 
@@ -52,15 +52,8 @@ export class DenverComponent implements OnInit, OnDestroy, AfterViewInit {
   
   public heroSlides = [
     {
-      image: 'assets/images/VPI_2.png',
-      alt: 'Unstoppable Comfort Collection',
-      link: '/collections',
-      saleText: '',
-      saleSubtext: ''
-    },
-    {
-      image: 'assets/images/Graphic_tees.png',
-      alt: 'Wild Style Graphic Tees',
+      image: 'assets/images/Winter Essentials_ Snowy Comfort Collection.png',
+      alt: 'Winter Essentials - Snowy Comfort Collection',
       link: '/collections',
       saleText: '',
       saleSubtext: ''
@@ -117,6 +110,9 @@ export class DenverComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   startAutoSlide() {
+    if (this.heroSlides.length <= 1) {
+      return;
+    }
     this.autoSlideInterval = setInterval(() => {
       if (!this.isDragging) {
         this.nextSlide();
